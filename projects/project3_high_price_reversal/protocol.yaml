@@ -1,0 +1,83 @@
+project: CF2026_Project3
+title: 价格位置能否为短期反转提供增量信息
+recorded_date: '2026-11-28'
+status: confirmation_prediction_diagnostics_completed_net_comparison_pending
+mechanism_followup:
+  protocol: mechanism_protocol_2026_11_28.yaml
+  status: recency_controls_price_time_and_low_volatility_competitors_completed
+  existing_2026_already_seen: true
+  independent_unseen_confirmation: false
+  actual_net_portfolio_completed: false
+historical_results_are_preregistered: false
+exploration:
+  period: ['2022-01-04', '2025-12-31']
+  already_inspected: true
+  reuse_as_unseen_test: false
+confirmation:
+  evaluation_start: '2026-01-05'
+  evaluation_end: '2026-09-30'
+  p5_final_holdout: null
+  ready_to_run: false
+  status: completed_fixed_definition_prediction_diagnostics
+  reason: 2026年1至9月固定25%版本已评价；P5保留区间仍未分配，不能重用已查看形成及标签区间
+  frozen_definition_record: confirmation_2026_freeze.yaml
+  primary_5d_B_minus_A_rankic: 0.01789948605654653
+  primary_95_interval: [-0.03317573054388277, 0.05659905672975603]
+signals:
+  A: negative_20_session_cumulative_return
+  B: negative_mean_daily_return_on_top_5_closing_price_days_in_20_sessions
+  C: 0.5 * zscore_cs(A) + 0.5 * zscore_cs(B)
+  common_formation_universe: true
+  normalize_ddof: 0
+  weights_search: false
+factor:
+  window: 20
+  price_fraction: 0.25
+  min_valid_return_days: 20
+  min_cross_section: 200
+  adjust: hfq
+  missing: NaN_no_fill
+  tie_break: chronological_stable
+  winsorize: none
+  neutralization_primary: none
+pool:
+  kind: index
+  indices: [csi300, csi500, csi1000]
+prediction:
+  prospective_primary_horizon: 5
+  secondary_horizon: 20
+  label: next_open_to_open_t_plus_h_plus_1
+  fit_residual_before_label_filter: true
+  formation_selection_uses_future_data: false
+variants:
+  - low_price_state_reversal
+  - low_minus_high_state_mean_return
+competing_explanations:
+  - ordinary_reversal_plus_low_volatility
+  - recent_5_session_mean_return_reversal
+  - nonlinear_return_path_and_recency
+strategy_proposed:
+  timing: T_close_signal_T_plus_1_open_execution
+  rebalance_sessions: 5
+  top_n: 50
+  weighting: equal
+  target_exposure: 0.98
+  initial_cash: 1000000
+  lot_size: 100
+  fee_scenarios:
+    base: {buy: 0.0015, sell: 0.0015, slippage: 0.0}
+    stress: {buy: 0.003, sell: 0.003, slippage: 0.001}
+  execution_validation_complete: false
+robustness_dimensions: [time_subperiods, transaction_cost_scenarios]
+extension: volatility_competing_explanation_and_residual_diagnostics
+inference:
+  bootstrap: circular_moving_blocks
+  block_sessions: 41
+  samples: 1000
+  seed: 7
+  historical_intervals_adjusted_for_multiple_comparisons: false
+limits:
+  - correlation_and_residual_variance_are_not_alpha_evidence
+  - confirmation_primary_gain_interval_contains_zero
+  - ABC_net_portfolio_comparison_not_completed
+  - suspension_delisting_and_tradability_need_validation

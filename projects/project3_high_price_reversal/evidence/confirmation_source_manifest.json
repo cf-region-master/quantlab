@@ -1,0 +1,133 @@
+{
+  "mode": "oos",
+  "freeze_sha256": "e7a946114ac49831850ee84c272a014103eabef0863555d10ad3d7c880efab32",
+  "freeze": {
+    "recorded_date": "2026-11-28",
+    "status": "frozen_before_2026_factor_outcomes",
+    "authorization": "用户要求今年数据样本外检验及2022至2025分割比例敏感性",
+    "original_factor_definition": {
+      "window": 20,
+      "fraction": 0.25,
+      "min_valid": 20,
+      "sign": "negative_high_price_daily_return_mean",
+      "adjust": "hfq"
+    },
+    "confirmation": {
+      "formation_start": "2026-01-01",
+      "formation_end": "2026-09-30",
+      "reason_end": "已验收PIT成分及交易日历截止2026年9月30日，不将空退出日期外推成确定的未来成分",
+      "quote_start": "2025-11-01",
+      "quote_request_end": "2026-11-27",
+      "primary_horizon": 5,
+      "secondary_horizon": 20,
+      "label": "next_open_to_open_t_plus_h_plus_1",
+      "candidate_selection_on_confirmation": false,
+      "combination": "0.5 * zscore_cs(ordinary_reversal) + 0.5 * zscore_cs(high_price_reversal)",
+      "residual_diagnostic": "high_price_reversal_on_ordinary_reversal_with_and_without_vol20"
+    },
+    "historical_sensitivity": {
+      "formation_period": [
+        "2022-01-01",
+        "2025-12-31"
+      ],
+      "ratios": [
+        0.1,
+        0.2,
+        0.25,
+        0.3,
+        0.4,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "selected_days": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10,
+        15,
+        20
+      ],
+      "fixed_current_factor_fraction": 0.25,
+      "affects_confirmation_main_definition": false,
+      "unseen_evidence": false
+    },
+    "common_sample": {
+      "pool": "PIT_csi300_csi500_csi1000_union",
+      "min_samples": 200,
+      "min_label_coverage": 0.8,
+      "fit_and_groups_before_future_label_filter": true
+    },
+    "inference": {
+      "bootstrap_samples": 1000,
+      "block_days": 41,
+      "seed": 7
+    },
+    "turnover_user_supplied": {
+      "rebalance_sessions": 5,
+      "convention": "单边换手率，精确分母及买卖平衡口径待补充",
+      "ordinary": 0.425,
+      "improved": 0.597,
+      "period": [
+        "2022",
+        "2025"
+      ],
+      "stock_pool": "用户的全市场口径，不等同本项目三指数PIT并集",
+      "portfolio": "因子分层得分最高组",
+      "quantile_count": "unknown",
+      "holdings_count": "随分层组成员变化，未提供精确组数及逐期人数",
+      "source": "用户本轮消息",
+      "independently_recomputed": false,
+      "cost_interpretation": "买卖规模近似相等时每次费用约为2乘单边费率乘单边换手率，非实际净收益曲线"
+    },
+    "holdout_note": "本次实际查看的2026区间被P3使用，不再作为P5未见最终保留区间"
+  },
+  "data_directory": "/workspace/quantlab/data/research_2026/clean",
+  "input_sha256": {
+    "/workspace/quantlab/data/research_2026/clean/volume.parquet": "3fd4cf54dffb3872af61329903b4845b55c03dd4a2eeac5da4057aa77eac96c0",
+    "/workspace/quantlab/data/research_2026/clean/low_raw.parquet": "bb089115b79434af62b68e99c39fa5cf530d5add0fd3f334ef86ddcfcf83e29e",
+    "/workspace/quantlab/data/research_2026/clean/open_raw.parquet": "73ee257d0ceeaadeb1780b15b3afd5c3c5c0a774295dec2c545cbbb2e47fc65b",
+    "/workspace/quantlab/data/research_2026/clean/adj_factor.parquet": "b9c68fa2808a522f83ea1b02e3120b0d402640e3a50b71204792a0eab09238ce",
+    "/workspace/quantlab/data/research_2026/clean/high_raw.parquet": "82b64cba44f5006dcd6cf51ca028878166c7d5a26e1999afbc4b83aba1b0314c",
+    "/workspace/quantlab/data/research_2026/clean/amount.parquet": "a370993375a85702e410653fe0158d821d3dd365b43dd1bca9187f2d180bc590",
+    "/workspace/quantlab/data/research_2026/clean/close_raw.parquet": "c20753cca1c7615ce18825652cd72e01047a08548e27ef49846d121225ce4eb3",
+    "/workspace/quantlab/data/research_2026/clean/suspended.parquet": "e899631c678f09ba8f0028a9114e0b3cf012ee3de3994357c4af341e772bb5c9",
+    "/workspace/quantlab/data/research_2026/clean/benchmark.csv": "7c24eabd517556a86dae169a41a71fec7d5c043344dd346baf098c9f73035e0b",
+    "/workspace/quantlab/data/reference/universe_intervals.csv": "c5d90dd7b50e63d6483285c3d25387f6768f9242db2843cd1bbdfab63060c083",
+    "/workspace/quantlab/data/reference/trade_days.csv": "55ff76135a5b4cb73e52825ef003e65a63fd1631cb822ca7970705978daf9484"
+  },
+  "pool_note": "动态股票池：沪深300、中证500、中证1000（PIT 逐日成分），池内 1913 只有本地行情；池中另有 899 只缺行情，已排除",
+  "formation_start": "2026-01-05",
+  "formation_end": "2026-09-30",
+  "n_evaluation_dates": 181,
+  "fractions": [
+    0.25
+  ],
+  "selection_on_oos": false,
+  "uses_user_turnover_as_measured_net_returns": false,
+  "code_sha256": {
+    "/workspace/quantlab/scripts/research_project3_validation.py": "d170a1c52ddba638859c9cd5ed05d2ff51b4070403c9b9a2beed0aa7210ff74d",
+    "/workspace/quantlab/quantlab/research/high_price_sensitivity.py": "fdf1332b55a06a101a8233aab5fc34e2dd33768870724c7bb53b9a0c3b4f57d2",
+    "/workspace/quantlab/quantlab/factors/high_price_reversal.py": "ec5b21e75ce95e6adb879fc59ab999cdfb593045e8a694e7aac18272c589e0fb"
+  },
+  "outputs": {
+    "independent_audit.csv": "4356c66d1ab0d6b4f005028eee75f1488805556176b7ee603e60079558bf4d81",
+    "02_oos_groups.svg": "af85c27179334b101b2fd3bb26714da283fc1bdee3bbf730365951a889462738",
+    "02_oos_groups.png": "c956c29b76f8903865635cd097617d4f0e2e056ac6b92aad379afa32499eb541",
+    "summary.csv": "e071ba7e1af960504a93c79f097813ff9620e6eb5b040a0e36db3d7033dd0acf",
+    "fits.csv": "c96ee69bcdb427cdf5f705b4bd63f437b205a97d04b7ab4fc0f1998d55b8f116",
+    "01_oos_comparison.svg": "895854b7febb079d054682325b441ad02504e35b2c2b666c4e1d7bd3157585bc",
+    "daily.csv": "9cc97ccc8135d3f6ecec633ef03c6d29f4ae1416a69ec0738accb9ee0ea88cb0",
+    "sensitivity.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "user_turnover_cost_estimates.csv": "2e69501199f9c1de7e834c962393dcae4bfb115629cfa010c986376995020f8d",
+    "quarters.csv": "33e129c05bc47ca829eef95419da3a262f0722678945ccfc98676fe445910b52",
+    "01_oos_comparison.png": "e78705ba6dbeb453a63bcc5b901105da5fd7a7f541e54a49e885288a2de94302",
+    "coverage.csv": "0a7d8337629d4963c8e7b59b082389e351e9628c24d9c16470f0bee5d4784896",
+    "group_summary.csv": "e6bb9ea49cc12a3e8b587469c7ff3fdd3a7b284d638fbe698ec09e3914f75388",
+    "contrasts.csv": "221dda29aefd5a3ff3002b540dd283a1e7a63ed8e27da1fa1926cdebe7b4213b",
+    "annual.csv": "711b00a6a7fb2e24d54e1249de6296d336a41bc4c487077420c08d9a6edf79fe",
+    "groups.csv": "d6a9739074557b599b468dec6f5f559b730e13d1039bfbf461c2eeb57ce8004c"
+  }
+}

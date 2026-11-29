@@ -15,6 +15,10 @@ from typing import Any, Callable
 import numpy as np
 import pandas as pd
 
+from .relative_efficiency import factor as op_relative_efficiency
+from .performance_growth import op_financial_metric
+from .high_price_reversal import factor as op_high_price_reversal
+
 
 # ---------------- 算子 ----------------
 def op_momentum(fields: dict[str, pd.DataFrame], window: int = 20, **_) -> pd.DataFrame:
@@ -35,6 +39,9 @@ def op_lowvol(fields: dict[str, pd.DataFrame], window: int = 20, **_) -> pd.Data
 
 OPERATORS: dict[str, Callable[..., pd.DataFrame]] = {
     "momentum": op_momentum, "reversal": op_reversal, "lowvol": op_lowvol,
+    "relative_efficiency": op_relative_efficiency,
+    "financial_metric": op_financial_metric,
+    "high_price_reversal": op_high_price_reversal,
 }
 
 

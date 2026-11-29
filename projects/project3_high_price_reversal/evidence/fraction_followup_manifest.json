@@ -1,0 +1,8 @@
+{
+  "main_manifest_sha256": "7419b843126bdc75f28b347089fa2f879bde68f2acde0e5ee6e997ab506442cc",
+  "code_sha256": "ba5773b02d592be045cbc4c5da70023cf1ac749af8b4bbfeca4a5b4fb917347c",
+  "extra_outputs": {
+    "fraction_vs_25.csv": "d845b6a5efe8cfffe0a5576fff5d6203d684450cc8cd0f59f528a7a346285adc"
+  },
+  "project_report_sha256": "d456ae1236d0b63bf84297af1e81bdea865650ffc87a66dc872cdbe95b2af214"
+}

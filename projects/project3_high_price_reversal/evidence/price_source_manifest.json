@@ -1,0 +1,66 @@
+{
+  "source_run": "/workspace/quantlab/reports/runs/return_states_tushare_2022_2025",
+  "source_manifest_sha256": "8d3851aca2cb21624366c3db79e3db8f16e8e28feb1b853b411c41485c14c475",
+  "input_sha256": {
+    "/workspace/quantlab/data/clean/open_raw.parquet": "81f4447b5f92158cc780f1a69ae07a517d7870522b9ab985a6398fb6ea451ff0",
+    "/workspace/quantlab/data/clean/high_raw.parquet": "8602f22154e8ec642a93b7e8e392432a5389a7b28c6e0891b7234e2d755435cd",
+    "/workspace/quantlab/data/clean/low_raw.parquet": "b62ea440de8cda42e5f1b7fb06c396d77372a7cb8f4e0d0210eb41b83dddcf6a",
+    "/workspace/quantlab/data/clean/close_raw.parquet": "83a139010052c8bd93b35ec2121ee316ef5dd9f81e7cb85485253afbb3ba5d50",
+    "/workspace/quantlab/data/clean/adj_factor.parquet": "f3096126a70d017ebb87a7a40aec3dee8249b74563804dd1047e2533aec9b4fd",
+    "/workspace/quantlab/data/clean/volume.parquet": "7b6dc6f344065193d53ffeb0c4b404b6d50a194ab065e7cdb18f71308a588d16",
+    "/workspace/quantlab/data/clean/amount.parquet": "ddc9d8fff2df4028f25753b24f91af65fa84a02ea0a1c08fc48f28ba3da1c8a6",
+    "/workspace/quantlab/data/clean/suspended.parquet": "c590f9d668c1e2d077c4a9f53b492d11129c62f532ae12988a2e4fa6a343f6ab",
+    "/workspace/quantlab/data/clean/benchmark.csv": "346ea18efb296ced9ccef2eefce210859bc85cfc5871a2fc13dedf1502d1734c",
+    "/workspace/quantlab/data/clean/quality_report.json": "c5d01e980a1b68d2bcac2ab64e608193dbcb5e8d9d426b608899534b412cbe98",
+    "/workspace/quantlab/data/reference/universe_intervals.csv": "c5d90dd7b50e63d6483285c3d25387f6768f9242db2843cd1bbdfab63060c083",
+    "/workspace/quantlab/data/reference/trade_days.csv": "55ff76135a5b4cb73e52825ef003e65a63fd1631cb822ca7970705978daf9484"
+  },
+  "pool": {
+    "kind": "index",
+    "indices": [
+      "csi300",
+      "csi500",
+      "csi1000"
+    ]
+  },
+  "pool_note": "动态股票池：沪深300、中证500、中证1000（PIT 逐日成分），池内 2431 只有本地行情；池中另有 381 只缺行情，已排除",
+  "protocol": {
+    "window": 20,
+    "fraction": 0.25,
+    "min_valid_cohorts": {
+      "strict20": 20,
+      "paper10": 10
+    },
+    "horizons": [
+      5,
+      20
+    ],
+    "min_samples": 200,
+    "min_label_coverage": 0.8,
+    "bootstrap": {
+      "samples": 1000,
+      "block_days": 41,
+      "seed": 7
+    },
+    "shared_labels_between_horizons": true,
+    "sign_search": false
+  },
+  "code_sha256": {
+    "/workspace/quantlab/scripts/research_price_split_momentum.py": "ed634ceaea89cd27c18c2c172064d5145a01b71784cb237f0eeaaecc2280c349",
+    "/workspace/quantlab/quantlab/research/price_split_momentum.py": "5d616021d560ceca0f818d443e1a054c98a969b429f3b9e91971068f39a87964"
+  },
+  "outputs": {
+    "independent_audit.csv": "89675ef27a54c759751e248e5d4209714949560de75f067f42975e5e6b74feb7",
+    "factor_correlation.csv": "25d47d549015d5ed6f68020c128af5aa25e8354ab9b02485b867a853cb471593",
+    "summary.csv": "8c06a98c0ee2d0f7218a9cd418ef59a172be0cf00cfbc5895dc185f8336d3ed9",
+    "daily.csv": "0a111fc81de565c9848869d77f5cf8dd95f7125110587ab82bdee6c76b5566a5",
+    "01_rank_ic.svg": "091c602ff2779e3a097f79767e8fceef1f7150defbea2cefd2f236a0667dddee",
+    "coverage.csv": "7fd27d37dc5018ae65f3f5b490192707cc437820c8c3f8c304df26721673ff3c",
+    "contrasts.csv": "4169d6eb504213d83964892209a3423f61e6aae19de6bfe0ef47ba08f57edffb",
+    "annual.csv": "edfd4608f3b9c2837aed57219a283d5a9414da05bb8b1f40d0a08d00fd1da820",
+    "report.md": "1786070ac887b11faebf69ea6252dbb1399f7e29231ccda333f564c0b61ccc84",
+    "02_annual.png": "f0e0336c16e59a33e671d0c07153d17249f974f40c5e9fe524505a46111c8611",
+    "02_annual.svg": "0aafa0cbaac19e97cf21333b67e10172ddae613b86ddb6f79dbb5b5aecf35976",
+    "01_rank_ic.png": "b57f6c748ad1bc35425fcbd676360a14ab0f36ce14d2e1e6e314a902d2c6197e"
+  }
+}

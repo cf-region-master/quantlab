@@ -1,0 +1,15 @@
+{
+  "codes": [
+    "000001",
+    "000002",
+    "000006"
+  ],
+  "n_dates": 60,
+  "n_quote_rows": 180,
+  "n_factor_rows": 360,
+  "n_valid_factor_values": 240,
+  "roundtrip_max_error": 0.0,
+  "scalar_high_day_checks": 120,
+  "unit": "prices hfq, volume as loaded",
+  "use": "本地真实行情核验小样本，不是独立评价样本"
+}

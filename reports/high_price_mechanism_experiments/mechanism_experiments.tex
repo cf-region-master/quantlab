@@ -1,0 +1,195 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,geometry,graphicx,booktabs,tabularx,array,float,xcolor,fancyhdr,caption,hyperref,enumitem}
+\geometry{left=18mm,right=18mm,top=20mm,bottom=19mm,headheight=14pt,headsep=6mm}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{navy}{HTML}{233E56}\definecolor{teal}{HTML}{228584}\definecolor{grey}{HTML}{667888}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={价格位置与短期反转：高价格反转因子研究},pdfauthor={QuantLab}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\small\color{navy}QuantLab\quad 因子研究}
+\fancyhead[R]{\sffamily\small\color{grey}2026年11月28日}\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}\renewcommand{\footrulewidth}{0pt}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=5pt}
+\renewcommand{\figurename}{图}\renewcommand{\tablename}{表}
+\setlength{\parindent}{2em}\setlength{\parskip}{5pt}\linespread{1.33}
+\setlength{\tabcolsep}{6pt}\setlength{\textfloatsep}{10pt}\setlength{\intextsep}{9pt}
+\setlist{nosep,leftmargin=2em}
+\newcommand{\source}[1]{\par{\footnotesize\color{grey}#1}\par}
+\newcommand{\finding}[1]{\par\noindent\colorbox{teal!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\textbf{研究判断：}#1}}\par}
+\begin{document}
+\begin{center}{\sffamily\Large\bfseries 高价格反转：三组经济机制实验}\end{center}\section{追加检验设计}
+本轮固定原20日25\%主版本，复用历史928日与2026年1—9月181日共同样本。A/B评分、IC及形成与标签人数均逐日对齐旧实验。2026结果此前已查看，因此以下属于追加机制探索与跨期复查，不是新的独立样本外确认。
+\subsection{近期收益控制：高价反转只是近5日反转吗？}
+定义$R^5_{i,T}=-(C_{i,T}/C_{i,T-5}-1)$，以逐日截面回归控制普通20日反转、近5日反转及20日收益波动率：
+\begin{equation}B_{i,T}=\alpha_T+\beta_T A_{i,T}+\delta_T R^5_{i,T}+\gamma_T\sigma^{20}_{i,T}+u_{i,T}.\end{equation}
+按是否加入$R^5$和$\sigma^{20}$做四组对照。所有模型在同一形成样本上拟合，未来收益不参与回归。下表为各模型残差的RankIC。
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{模型/分数} & \textbf{历史5日} & \textbf{历史20日} & \textbf{2026年5日} & \textbf{2026年20日} \\
+\midrule
+仅控制A & 0.0388 & 0.0471 & 0.0401 & 0.0814 \\
+A+近5日反转 & 0.0349 & 0.0439 & 0.0313 & 0.0759 \\
+A+波动率 & 0.0106 & 0.0105 & -0.0021 & 0.0085 \\
+A+近5日反转+波动率 & 0.0058 & 0.0073 & -0.0058 & 0.0060 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{mechanism_01_controls.png}\caption{逐步控制后的5日RankIC，误差线为95\%区块bootstrap区间。20日结果见表。}\end{figure}
+\textbf{近5日收益不是充分解释，波动率是更强的竞争解释。}只控制A和近5日收益后，残差在两个时期、两个期限均为正，均值区间均不含0。加入波动率后则明显变弱：完整控制的历史5/20日RankIC为0.0058/0.0073，2026为$-0.0058$/0.0060，四个区间均包含0。
+这削弱了“高价格反转仅仅是近5日反转”的判断，也削弱了“独立价格位置alpha已被确认”的判断。控制后的不显著不等于效应被证明为零，更不等于控制变量在经济上完全解释B。
+\source{四组模型均含截距，vol20为20日简单收益样本标准差（ddof=1）。回归摘要只对共同评价日汇总，历史旧报告的部分R²摘要基于949个形成日，不能直接混比。}
+
+\newpage\subsection{价格与时间切割之一：原高价信号的可加分解}
+先保持原20日最高5天的选择不变，将这些日子的收益按前10日和后10日拆开。每部分仍除以固定5，因而严格满足
+\begin{align}
+B^{\mathrm{old}}_{i,T}&=-\frac15\sum_{s\in H_{i,T}(5)\cap W_T^{\mathrm{old}}}r_{i,s},\quad
+B^{\mathrm{recent}}_{i,T}=-\frac15\sum_{s\in H_{i,T}(5)\cap W_T^{\mathrm{recent}}}r_{i,s},\\
+B_{i,T}&=B^{\mathrm{old}}_{i,T}+B^{\mathrm{recent}}_{i,T}.
+\end{align}
+某半窗没有入选高价日时，该贡献为0；这不是将缺失日收益填0。原窗口质量不合格时整个评分保持缺失。低价5天按相同方式分解。
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{模型/分数} & \textbf{历史5日} & \textbf{历史20日} & \textbf{2026年5日} & \textbf{2026年20日} \\
+\midrule
+高价前10日贡献 & 0.0107 & 0.0168 & 0.0212 & 0.0456 \\
+高价后10日贡献 & 0.0485 & 0.0597 & 0.0582 & 0.0849 \\
+低价前10日贡献 & -0.0188 & -0.0246 & -0.0257 & -0.0793 \\
+低价后10日贡献 & 0.0018 & 0.0072 & 0.0343 & 0.0126 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{mechanism_02_contributions.png}\caption{原高低价5日信号按时间拆分后的5日RankIC。分数贡献可加，RankIC不可加。}\end{figure}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{样本} & \textbf{高价日平均距今天数} & \textbf{低价日平均距今天数} & \textbf{高价日位于后10日比例} \\
+\midrule
+历史2022—2025 & 9.91 & 9.23 & 47.02\% \\
+2026复查 & 9.98 & 9.01 & 46.54\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+原高价信号的近期贡献项预测更强，但高价日并不是平均更靠近今天：两个时期高价日平均日龄均略大于低价日，约47\%的高价入选日落在后10日。因而不能用“高价日总是更近”来解释全部现象。
+贡献项的差别仍混合了入选天数、价格位置和收益幅度；尤其某半窗可能一个入选日也没有。因此还需要固定每个半窗的取样数，下一页给出平衡对照。
+
+\newpage\subsection{价格与时间切割之二：每个半窗固定取5天}
+分别在前10日、后10日内取最高5日与最低5日，形成“价格高低$\times$时间远近”的四格对照。每格固定5天，避免原高价日集中在某一半窗导致另一格没有观察。这里按半窗内50\%切割，是机制诊断，不是原20日25\%版本的直接复现。
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{模型/分数} & \textbf{历史5日} & \textbf{历史20日} & \textbf{2026年5日} & \textbf{2026年20日} \\
+\midrule
+前10日高价 & 0.0329 & 0.0470 & 0.0494 & 0.0584 \\
+前10日低价 & -0.0054 & -0.0008 & 0.0095 & -0.0384 \\
+后10日高价 & 0.0482 & 0.0588 & 0.0312 & 0.0816 \\
+后10日低价 & -0.0081 & -0.0103 & 0.0020 & 0.0021 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{mechanism_03_balanced.png}\caption{每个10日半窗内各取5天的平衡对照。色块与数字为5日RankIC，两个样本采用同一色阶。}\end{figure}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{样本} & \textbf{5日配对差异} & \textbf{RankIC增量} & \textbf{95\%区间} \\
+\midrule
+历史2022—2025 & 前10日高减低 & 0.0383 & [0.0159, 0.0582] \\
+历史2022—2025 & 后10日高减低 & 0.0563 & [0.0391, 0.0720] \\
+2026复查 & 前10日高减低 & 0.0399 & [-0.0181, 0.0884] \\
+2026复查 & 后10日高减低 & 0.0292 & [-0.0297, 0.0841] \\
+\bottomrule
+\end{tabular}
+\end{center}
+历史中，前、后10日内部的高价段均优于低价段，两个期限的差异区间均为正。2026的均值方向相同，但配对区间均包含0。因此，历史的价格状态差异并不只出现在窗口最近一半；不过2026尚未独立确认该差异。
+另一方面，近端高价段不一定稳定优于远端高价段：高价“近减远”的5日配对区间在两个时期均包含0，2026点估计还反向。该实验只控制了粗时间位置，半窗内部日龄仍可能不同，也未控制全部波动和路径非线性，不能据此作因果判断。
+
+\newpage\subsection{简单竞争基准：普通反转加低波动是否已足够？}
+令$V=-\sigma^{20}$，分别在共同形成截面标准化后固定等权合成：
+\begin{equation}C_{AB}=\tfrac12z_T(A)+\tfrac12z_T(B),\qquad C_{AV}=\tfrac12z_T(A)+\tfrac12z_T(V).\end{equation}
+另保留近5日反转及$C_{AR5}$对照，不搜索权重。下表统一报告RankIC。
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{模型/分数} & \textbf{历史5日} & \textbf{历史20日} & \textbf{2026年5日} & \textbf{2026年20日} \\
+\midrule
+普通反转A & 0.0356 & 0.0506 & 0.0494 & 0.0518 \\
+高价格反转B & 0.0564 & 0.0711 & 0.0673 & 0.1004 \\
+近5日反转 & 0.0189 & 0.0221 & -0.0052 & 0.0365 \\
+低波动V & 0.0636 & 0.0811 & 0.0572 & 0.1223 \\
+A+B & 0.0520 & 0.0694 & 0.0698 & 0.0912 \\
+A+低波动 & 0.0627 & 0.0830 & 0.0779 & 0.1253 \\
+A+近5日反转 & 0.0310 & 0.0424 & 0.0261 & 0.0497 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{mechanism_04_competitors.png}\caption{简单竞争组合的5日RankIC均值。是否优于A/B组合应看配对区间，而非只比较柱高。}\end{figure}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{A+B 减 A+低波动} & \textbf{期限} & \textbf{RankIC差异} & \textbf{95\%区间} \\
+\midrule
+历史2022—2025 & 5 & -0.0108 & [-0.0247, 0.0042] \\
+历史2022—2025 & 20 & -0.0136 & [-0.0343, 0.0084] \\
+2026复查 & 5 & -0.0081 & [-0.0395, 0.0265] \\
+2026复查 & 20 & -0.0341 & [-0.0815, 0.0205] \\
+\bottomrule
+\end{tabular}
+\end{center}
+简单的A+低波动在两个时期、两个期限的均值都高于A+B，但四个配对区间都包含0。不能宣称它显著稳定胜出；同样，没有证据支持高价切割优于这一简单竞争基准。结合完整控制后的弱残差，经济解释应更重视低波动暴露。
+\source{本轮“组合”指因子评分合成，分组收益为未扣费、重叠前瞻标签统计；没有新增实际可交易净组合回测，也没有假定低波动组合换手或成本一定更低。各区间未作多重校正。}
+
+\newpage\subsection{分组复核：RankIC更高是否等于最高组更好？}
+RankIC比较的是整个截面的排序，而多头选股通常只持有高分尾部。一个评分可以通过识别更多低分弱股提高RankIC，同时不提高最高组收益。因此，还需在相同形成股票、同一未来标签下检查最高20\%股票的表现。
+下表为5日标签收益均值，括号内为相对同日共同股票等权均值的差值。分组先于未来标签过滤，覆盖不够时收益缺失，不填零；它们是预测诊断，不是实际扣费组合曲线。
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrr}
+\toprule
+\textbf{评分} & \textbf{历史最高组标签均值bp (相对值)} & \textbf{2026最高组标签均值bp (相对值)} \\
+\midrule
+普通反转A & 21.63 (5.61) & -16.74 (4.68) \\
+高价格反转B & 23.70 (7.67) & 13.33 (34.75) \\
+A+B & 21.35 (5.33) & 2.45 (23.87) \\
+A+低波动 & 18.08 (2.05) & 3.08 (24.50) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{mechanism_05_groups.png}\caption{A/B组合与低波动竞争组合的五层收益差。未来5日标签重叠，未扣费，不是策略年化收益。}\end{figure}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lrr}
+\toprule
+\textbf{最高组A+B减A+低波动} & \textbf{5日标签差bp} & \textbf{95\%区间bp} \\
+\midrule
+历史2022—2025 & 3.27 & [-7.37, 14.93] \\
+2026复查 & -0.63 & [-39.83, 46.13] \\
+\bottomrule
+\end{tabular}
+\end{center}
+历史中A+B最高组的5日平均标签收益略高于A+低波动，2026则略低；两个差异区间均包含0。这再次说明，简单低波动组合的整体RankIC较高，不能自动解释为更好的最高组多头收益。
+三项实验更适合支持如下有限判断：近期收益不是全部解释，低波动是重要竞争因素；价格时间对照仍有历史状态差异，但独立增量和实际投资价值尚未确证。下一步需要真实持仓、同调仓与费用、停牌和退市退出处理，不能将不同股票池的用户换手率直接扣在本轮标签收益上。
+\end{document}

@@ -99,6 +99,20 @@ def field_panel(field: str, dates: pd.DatetimeIndex, codes: list[str]) -> pd.Dat
     return _wide(field, dates, codes)
 
 
+def turnover_fields(dates: pd.DatetimeIndex, codes: list[str]) -> dict[str, pd.DataFrame]:
+    """供手写因子使用；常规/自由流通换手率分别提供，不填补、不互相替代。"""
+    if not available():
+        return {}
+    out = {}
+    columns = _long().columns
+    for name in ("turnover_rate", "turnover_rate_f"):
+        if name in columns:
+            out[name] = field_panel(name, dates, codes)
+    if "turnover_rate" in out:
+        out["turnover"] = out["turnover_rate"]
+    return out
+
+
 def snapshot(date: pd.Timestamp, codes: list[str]) -> dict[str, dict]:
     """某个交易日的估值快照 {code: {字段: 值}}（用于股票池成员表）。"""
     df = _long()

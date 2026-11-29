@@ -1,0 +1,139 @@
+{
+  "mode": "historical",
+  "freeze_sha256": "e7a946114ac49831850ee84c272a014103eabef0863555d10ad3d7c880efab32",
+  "freeze": {
+    "recorded_date": "2026-11-28",
+    "status": "frozen_before_2026_factor_outcomes",
+    "authorization": "用户要求今年数据样本外检验及2022至2025分割比例敏感性",
+    "original_factor_definition": {
+      "window": 20,
+      "fraction": 0.25,
+      "min_valid": 20,
+      "sign": "negative_high_price_daily_return_mean",
+      "adjust": "hfq"
+    },
+    "confirmation": {
+      "formation_start": "2026-01-01",
+      "formation_end": "2026-09-30",
+      "reason_end": "已验收PIT成分及交易日历截止2026年9月30日，不将空退出日期外推成确定的未来成分",
+      "quote_start": "2025-11-01",
+      "quote_request_end": "2026-11-27",
+      "primary_horizon": 5,
+      "secondary_horizon": 20,
+      "label": "next_open_to_open_t_plus_h_plus_1",
+      "candidate_selection_on_confirmation": false,
+      "combination": "0.5 * zscore_cs(ordinary_reversal) + 0.5 * zscore_cs(high_price_reversal)",
+      "residual_diagnostic": "high_price_reversal_on_ordinary_reversal_with_and_without_vol20"
+    },
+    "historical_sensitivity": {
+      "formation_period": [
+        "2022-01-01",
+        "2025-12-31"
+      ],
+      "ratios": [
+        0.1,
+        0.2,
+        0.25,
+        0.3,
+        0.4,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "selected_days": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10,
+        15,
+        20
+      ],
+      "fixed_current_factor_fraction": 0.25,
+      "affects_confirmation_main_definition": false,
+      "unseen_evidence": false
+    },
+    "common_sample": {
+      "pool": "PIT_csi300_csi500_csi1000_union",
+      "min_samples": 200,
+      "min_label_coverage": 0.8,
+      "fit_and_groups_before_future_label_filter": true
+    },
+    "inference": {
+      "bootstrap_samples": 1000,
+      "block_days": 41,
+      "seed": 7
+    },
+    "turnover_user_supplied": {
+      "rebalance_sessions": 5,
+      "convention": "单边换手率，精确分母及买卖平衡口径待补充",
+      "ordinary": 0.425,
+      "improved": 0.597,
+      "period": [
+        "2022",
+        "2025"
+      ],
+      "stock_pool": "用户的全市场口径，不等同本项目三指数PIT并集",
+      "portfolio": "因子分层得分最高组",
+      "quantile_count": "unknown",
+      "holdings_count": "随分层组成员变化，未提供精确组数及逐期人数",
+      "source": "用户本轮消息",
+      "independently_recomputed": false,
+      "cost_interpretation": "买卖规模近似相等时每次费用约为2乘单边费率乘单边换手率，非实际净收益曲线"
+    },
+    "holdout_note": "本次实际查看的2026区间被P3使用，不再作为P5未见最终保留区间"
+  },
+  "data_directory": "/workspace/quantlab/data/clean",
+  "input_sha256": {
+    "/workspace/quantlab/data/clean/volume.parquet": "7b6dc6f344065193d53ffeb0c4b404b6d50a194ab065e7cdb18f71308a588d16",
+    "/workspace/quantlab/data/clean/low_raw.parquet": "b62ea440de8cda42e5f1b7fb06c396d77372a7cb8f4e0d0210eb41b83dddcf6a",
+    "/workspace/quantlab/data/clean/open_raw.parquet": "81f4447b5f92158cc780f1a69ae07a517d7870522b9ab985a6398fb6ea451ff0",
+    "/workspace/quantlab/data/clean/adj_factor.parquet": "f3096126a70d017ebb87a7a40aec3dee8249b74563804dd1047e2533aec9b4fd",
+    "/workspace/quantlab/data/clean/high_raw.parquet": "8602f22154e8ec642a93b7e8e392432a5389a7b28c6e0891b7234e2d755435cd",
+    "/workspace/quantlab/data/clean/amount.parquet": "ddc9d8fff2df4028f25753b24f91af65fa84a02ea0a1c08fc48f28ba3da1c8a6",
+    "/workspace/quantlab/data/clean/close_raw.parquet": "83a139010052c8bd93b35ec2121ee316ef5dd9f81e7cb85485253afbb3ba5d50",
+    "/workspace/quantlab/data/clean/suspended.parquet": "c590f9d668c1e2d077c4a9f53b492d11129c62f532ae12988a2e4fa6a343f6ab",
+    "/workspace/quantlab/data/clean/benchmark.csv": "346ea18efb296ced9ccef2eefce210859bc85cfc5871a2fc13dedf1502d1734c",
+    "/workspace/quantlab/data/reference/universe_intervals.csv": "c5d90dd7b50e63d6483285c3d25387f6768f9242db2843cd1bbdfab63060c083",
+    "/workspace/quantlab/data/reference/trade_days.csv": "55ff76135a5b4cb73e52825ef003e65a63fd1631cb822ca7970705978daf9484"
+  },
+  "pool_note": "动态股票池：沪深300、中证500、中证1000（PIT 逐日成分），池内 2431 只有本地行情；池中另有 381 只缺行情，已排除",
+  "formation_start": "2022-02-08",
+  "formation_end": "2025-12-02",
+  "n_evaluation_dates": 928,
+  "fractions": [
+    0.1,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selection_on_oos": false,
+  "uses_user_turnover_as_measured_net_returns": false,
+  "code_sha256": {
+    "/workspace/quantlab/scripts/research_project3_validation.py": "d170a1c52ddba638859c9cd5ed05d2ff51b4070403c9b9a2beed0aa7210ff74d",
+    "/workspace/quantlab/quantlab/research/high_price_sensitivity.py": "fdf1332b55a06a101a8233aab5fc34e2dd33768870724c7bb53b9a0c3b4f57d2",
+    "/workspace/quantlab/quantlab/factors/high_price_reversal.py": "ec5b21e75ce95e6adb879fc59ab999cdfb593045e8a694e7aac18272c589e0fb"
+  },
+  "outputs": {
+    "independent_audit.csv": "b7cbf9cc76ba029f0fd7b000567c8707f837a8a0bcc8c2f7ad238b9601d59893",
+    "02_fraction_annual.png": "89ad291889086a126cbbcff00dd8ae25bddf8140a97be1841d26471d6c007876",
+    "summary.csv": "e6bc02cae5947becd136297102cfa1162117c8341d542b6184bb4d4db52fe615",
+    "daily.csv": "bad8790c4f88830f8619658641553f13daf3ef14021e9de6d74ac68c37a2d43c",
+    "sensitivity.csv": "ee44aa16858716006faa206ce579a858b8b4c19c569d5babacce14eeb8eaf949",
+    "user_turnover_cost_estimates.csv": "2e69501199f9c1de7e834c962393dcae4bfb115629cfa010c986376995020f8d",
+    "quarters.csv": "af7ffa29af4aadea46cdcc2f874c498acdf81a575eda7defad1766d0d873ecdf",
+    "coverage.csv": "410cac7ef089d316d10ba920e869c9eec9bd94bced31c7c8a7931c5a25f2992c",
+    "group_summary.csv": "e2aa8beb1e701f54a570b9419057971c66c6f9512d41d4d2ba5b5e88fd9fdf6e",
+    "01_fraction_sensitivity.png": "e7b898beac3f6aa3920550eca29ce9ae735794534252fc236e570da2ef3226eb",
+    "02_fraction_annual.svg": "7edd9d69a44483154bf3253c2fa3d036c8632eb04749674c4a9053da72c26b37",
+    "contrasts.csv": "7772db3975e9663a94470d731082dfb2bb2dfae68abd5a844bb456924fb61187",
+    "annual.csv": "5f48c9a539524bf0fdf055941ae8940570dd50b43c58e67489caafdd4ec7a4be",
+    "groups.csv": "b66c5134476e361b51e05c64089db8eec045b8d0b9ee7ec07a1c0c0dec0930b2",
+    "01_fraction_sensitivity.svg": "bad99d09c80860237af31d1aa5bdc291a7e1a852293d59f58993605e856311f7"
+  }
+}

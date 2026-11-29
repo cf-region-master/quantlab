@@ -1,0 +1,12 @@
+{
+  "calendar_matches_reference": true,
+  "n_formation_dates": 181,
+  "expected_daily_pool": 1800,
+  "max_missing_symbols_during_formation": 0,
+  "pool_note_clarification": "主manifest中缺899只为全历史代码范围差异；2026形成日实际需要成分无缺失",
+  "latest_formation": "2026-09-30",
+  "last_label_date": {
+    "5": "2026-10-15",
+    "20": "2026-11-05"
+  }
+}
