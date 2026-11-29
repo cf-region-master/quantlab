@@ -23,6 +23,10 @@ data/*
 # 研究报告的正文与图保留（交付物），但逐次运行的中间产物不提交
 reports/runs/
 reports/**/*.tmp
+reports/submissions/
+reports/**/*.aux
+reports/**/*.out
+reports/**/*.toc
 
 # 抓取/流水线日志
 _*.log

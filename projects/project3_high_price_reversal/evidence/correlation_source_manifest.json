@@ -1,0 +1,53 @@
+{
+  "source_manifest_sha256": "8d3851aca2cb21624366c3db79e3db8f16e8e28feb1b853b411c41485c14c475",
+  "input_sha256": {
+    "/workspace/quantlab/data/clean/open_raw.parquet": "81f4447b5f92158cc780f1a69ae07a517d7870522b9ab985a6398fb6ea451ff0",
+    "/workspace/quantlab/data/clean/high_raw.parquet": "8602f22154e8ec642a93b7e8e392432a5389a7b28c6e0891b7234e2d755435cd",
+    "/workspace/quantlab/data/clean/low_raw.parquet": "b62ea440de8cda42e5f1b7fb06c396d77372a7cb8f4e0d0210eb41b83dddcf6a",
+    "/workspace/quantlab/data/clean/close_raw.parquet": "83a139010052c8bd93b35ec2121ee316ef5dd9f81e7cb85485253afbb3ba5d50",
+    "/workspace/quantlab/data/clean/adj_factor.parquet": "f3096126a70d017ebb87a7a40aec3dee8249b74563804dd1047e2533aec9b4fd",
+    "/workspace/quantlab/data/clean/volume.parquet": "7b6dc6f344065193d53ffeb0c4b404b6d50a194ab065e7cdb18f71308a588d16",
+    "/workspace/quantlab/data/clean/amount.parquet": "ddc9d8fff2df4028f25753b24f91af65fa84a02ea0a1c08fc48f28ba3da1c8a6",
+    "/workspace/quantlab/data/clean/suspended.parquet": "c590f9d668c1e2d077c4a9f53b492d11129c62f532ae12988a2e4fa6a343f6ab",
+    "/workspace/quantlab/data/clean/benchmark.csv": "346ea18efb296ced9ccef2eefce210859bc85cfc5871a2fc13dedf1502d1734c",
+    "/workspace/quantlab/data/clean/quality_report.json": "c5d01e980a1b68d2bcac2ab64e608193dbcb5e8d9d426b608899534b412cbe98",
+    "/workspace/quantlab/data/reference/universe_intervals.csv": "c5d90dd7b50e63d6483285c3d25387f6768f9242db2843cd1bbdfab63060c083",
+    "/workspace/quantlab/data/reference/trade_days.csv": "55ff76135a5b4cb73e52825ef003e65a63fd1631cb822ca7970705978daf9484"
+  },
+  "pool": {
+    "kind": "index",
+    "indices": [
+      "csi300",
+      "csi500",
+      "csi1000"
+    ]
+  },
+  "pool_note": "动态股票池：沪深300、中证500、中证1000（PIT 逐日成分），池内 2431 只有本地行情；池中另有 381 只缺行情，已排除",
+  "uses_future_return": false,
+  "protocol": {
+    "window": 20,
+    "fraction": 0.25,
+    "top_fraction": 0.1,
+    "min_samples": 200,
+    "bootstrap_samples": 1000,
+    "block_days": 41,
+    "seed": 7
+  },
+  "code_sha256": {
+    "/workspace/quantlab/scripts/analyze_reversal_correlations.py": "7ed7dd3c8d14c62c3ee160db3323574871ee77bf1bb7766b3c9ba62488268d12",
+    "/workspace/quantlab/quantlab/research/reversal_correlations.py": "b5c5cccccd09aef775e08caab1e85f8dbd73354d2e3495efd88a536685b37722",
+    "/workspace/quantlab/quantlab/factors/high_price_reversal.py": "ec5b21e75ce95e6adb879fc59ab999cdfb593045e8a694e7aac18272c589e0fb"
+  },
+  "outputs": {
+    "02_rolling_similarity.png": "bedab9f6ccde0317425db5352059bda485094263521420086bd8d8c1c60333a6",
+    "independent_audit.csv": "86dfe05acfcabe97dbf00aa0a127c54eed2a22394ac46f5d75b982fa05ee28dd",
+    "01_correlations.svg": "bf91bb0a2918cf503de634e84b1a4a89fa11a62563456ba0bcca835a7cb1241b",
+    "02_rolling_similarity.svg": "435d22adf6cc4016867b7aefa0ea530fe73df9c67f66a7f4f8908af2d06b0b1c",
+    "summary.csv": "95187a5afeab7ba07269234c2eaa17277b2231e6d6d01bd6ad0534d04b2456e8",
+    "daily.csv": "5bd770384a2805ce327418c07ad4112fd03c7958303e97f452f7cd75a682bf78",
+    "coverage.csv": "5dcb83b52432413a00f47f85c645a8dbcc6c116d03742e546015292b70ee0a03",
+    "annual.csv": "71b70ac3bdf564857ffe1fd68fd862b0b65afb26388aeb1ba0d7f864a5d49dd2",
+    "report.md": "11e9f5adc59a1b1f0d13f980937d49794bc285eeaa9e10afc521a23da18d0300",
+    "01_correlations.png": "899942e0d8384674f5b88b0d11416915fd3594d9b97dd64f5f318aa16cdbc48e"
+  }
+}

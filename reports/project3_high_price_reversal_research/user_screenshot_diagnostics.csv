@@ -1,0 +1,5 @@
+factor,horizon,ic,rank_ic,icir,displayed_t,coverage,effective_assets,layer_spread,monotonicity,top_bottom_terminal_nav_ratio,source,independently_recomputed
+A普通反转,5,0.0182,0.0368,0.36,11.07,0.95,2659,0.00238,0.7,1.4509,用户本轮截图人工转录；页面自身口径,False
+B高价态反转,5,0.0245,0.0503,0.75,23.03,0.93,2614,0.00294,1.0,1.6195,用户本轮截图人工转录；页面自身口径,False
+A普通反转,20,0.0261,0.0424,0.449,13.67,0.95,2656,0.00721,0.7,1.0735,用户本轮截图人工转录；页面自身口径,False
+B高价态反转,20,0.033,0.0593,0.911,27.76,0.93,2612,0.00813,1.0,1.4445,用户本轮截图人工转录；页面自身口径,False

@@ -1,0 +1,40 @@
+recorded_date: '2026-11-28'
+status: fixed_before_current_mechanism_results
+authorization: 用户同意执行近期收益控制、价格时间交叉切割、低波动竞争组合三个实验
+existing_2026_results_already_seen: true
+interpretation: 追加机制探索和跨期复查，2026不再作为本轮未见样本
+main_factor: negative_mean_return_on_highest_5_closes_of_20_sessions
+periods:
+  historical: ['2022-01-01', '2025-12-31']
+  recheck_2026: ['2026-01-01', '2026-09-30']
+pool: PIT_csi300_csi500_csi1000_union
+common_sample: identical_to_previous_fixed_25_percent_evaluation
+labels: next_open_to_open_t_plus_h_plus_1
+horizons: [5, 20]
+primary_horizon: 5
+regressions:
+  E_A: [ordinary20]
+  E_A_R5: [ordinary20, reversal5]
+  E_A_VOL: [ordinary20, vol20]
+  E_FULL: [ordinary20, reversal5, vol20]
+vol20: sample_std_of_20_simple_daily_returns_ddof1
+reversal5: negative_5_session_cumulative_return
+price_time:
+  half_windows: [oldest_10, latest_10]
+  additive_decomposition: global_highest_and_lowest_5_return_contributions_by_half_divided_by_fixed_5
+  empty_contribution: zero_is_no_selected_day_contribution_not_missing_return_fill
+  balanced_comparison: highest_5_and_lowest_5_closes_within_each_10_session_half
+  balanced_limit: changes_price_ranking_scope_to_10_sessions_and_does_not_fully_control_recency_within_half
+combinations:
+  C_AB: 0.5*zscore_cs(ordinary20)+0.5*zscore_cs(high_price_reversal)
+  C_AV: 0.5*zscore_cs(ordinary20)+0.5*zscore_cs(-vol20)
+  C_AR5: 0.5*zscore_cs(ordinary20)+0.5*zscore_cs(reversal5)
+weights_search: false
+normalization: formation_common_sample_before_future_labels_ddof0
+groups: five_equal_count_groups_formed_before_future_label_filter
+group_returns: overlapping_gross_forward_label_statistics_not_executable_net_portfolio
+inference: {bootstrap_samples: 1000, block_days: 41, seed: 7, multiple_comparison_adjustment: false}
+next_step_limits:
+  - no_new_data_or_parameter_selection_on_2026
+  - no_causal_claim_from_residuals_or_state_comparisons
+  - actual_net_portfolio_and_suspension_delisting_execution_still_require_validation

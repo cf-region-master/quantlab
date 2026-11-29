@@ -280,6 +280,19 @@ def factor_basis(f: Factor) -> str:
     return str(f.preprocess_spec.get("adjust") or "hfq")
 
 
+def factor_input_fields(mk, basis="hfq", *, require_financial=False, financial_options=None):
+    """为内置/手写因子提供可用的换手率和PIT财报，保持价格接口不变。"""
+    from ..data import financial_reports, fundamentals
+
+    fields = mk.fields_for(basis)
+    if fundamentals.available():
+        fields = {**fields, **fundamentals.turnover_fields(mk.dates, mk.codes)}
+    if require_financial or financial_reports.REPORTS.exists():
+        fields = {**fields, **financial_reports.panels(mk.dates, mk.codes, path=financial_reports.REPORTS,
+                                                     **(financial_options or {}))}
+    return fields
+
+
 def recompute_values(f: Factor) -> pd.DataFrame:
     """按该因子的复权口径重算因子原始值。
 
@@ -287,7 +300,16 @@ def recompute_values(f: Factor) -> pd.DataFrame:
     因此这里必须按 factor_basis(f) 取 fields，而不是固定用后复权。
     """
     mk = market()
-    fields = mk.fields_for(factor_basis(f))
+    options = ({k: v for k, v in f.params.items() if k in {"min_profit_base", "min_revenue_base", "max_age_days"}}
+               if f.operator == "financial_metric" else None)
+    fields = factor_input_fields(mk, factor_basis(f), require_financial=f.operator == "financial_metric",
+                                 financial_options=options)
+    if f.operator == "relative_efficiency":
+        # 分箱属于因子公式，必须先限制形成日成员；历史行情保留完整以便预热。
+        mask, _ = pool_mask_for(f.pool_id, mk)
+        fields = {**fields, "suspended": mk.suspended, "pool_mask": mask}
+    if f.operator == "high_price_reversal":
+        fields = {**fields, "suspended": mk.suspended}
     if f.operator == "user":
         from ..factors.user_code import compute_user_factor
         return compute_user_factor(f.code or "", fields)
@@ -299,7 +321,10 @@ def recompute_values(f: Factor) -> pd.DataFrame:
             if not isinstance(v, pd.DataFrame):
                 v = pd.DataFrame(v, index=mk.dates, columns=mk.codes)
             return v.replace([np.inf, -np.inf], np.nan)
-    return compute_factor(builtin_card_for(f), fields)
+    values = compute_factor(builtin_card_for(f), fields)
+    if f.operator in {"financial_metric", "high_price_reversal"}:
+        values, _ = _apply_pool(values, f.pool_id, mk)
+    return values
 
 
 def register_user_factor(*, name: str, code: str, description: str = "",
@@ -317,7 +342,7 @@ def register_user_factor(*, name: str, code: str, description: str = "",
     mk = market()
     spec = {**DEFAULT_SPEC, **(normalize_spec(preprocess) if preprocess else {}),
             "adjust": adjust}
-    values = compute_user_factor(code, mk.fields_for(adjust))   # 失败会抛 FactorCodeError
+    values = compute_user_factor(code, factor_input_fields(mk, adjust))   # 失败会抛 FactorCodeError
     fm = list(failure_modes or ["用户手写代码，未经外部验证；请对照 valid/test 复核"])
     card = FactorCard(
         key=name, name=name, hypothesis=hypothesis or "用户手写因子（未填写研究假设）",
@@ -1430,12 +1455,13 @@ def refresh_factor(factor_id: int, pool_id: int | None = None,
         if spec is not None:
             f.preprocess = normalize_spec(spec)
 
+        # 截面型因子在公式内部使用股票池，换池须先于求值。
+        f.pool_id = target_pool
         values = recompute_values(f)
         values, win = _clip_window(values, start, end)
         if len(values.index):
             f.value_start = pd.Timestamp(values.index.min())
             f.value_end = pd.Timestamp(values.index.max())
-        f.pool_id = target_pool
         _, note = pool_mask_for(target_pool, market())
         f.universe_note = note
         f.values_path = _save_values(f.id, values)

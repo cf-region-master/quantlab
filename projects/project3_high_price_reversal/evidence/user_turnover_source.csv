@@ -1,0 +1,3 @@
+factor,one_way_turnover,rebalance_sessions,period,pool,portfolio,quantile_count,source,independently_recomputed
+A普通反转,0.425,5,2022-2025,用户提供的全市场,因子分层得分最高组,未提供,用户本轮输入及澄清,False
+B高价态反转,0.597,5,2022-2025,用户提供的全市场,因子分层得分最高组,未提供,用户本轮输入及澄清,False

@@ -1,0 +1,123 @@
+{
+  "mode": "historical",
+  "protocol": {
+    "recorded_date": "2026-11-28",
+    "status": "fixed_before_current_mechanism_results",
+    "authorization": "用户同意执行近期收益控制、价格时间交叉切割、低波动竞争组合三个实验",
+    "existing_2026_results_already_seen": true,
+    "interpretation": "追加机制探索和跨期复查，2026不再作为本轮未见样本",
+    "main_factor": "negative_mean_return_on_highest_5_closes_of_20_sessions",
+    "periods": {
+      "historical": [
+        "2022-01-01",
+        "2025-12-31"
+      ],
+      "recheck_2026": [
+        "2026-01-01",
+        "2026-09-30"
+      ]
+    },
+    "pool": "PIT_csi300_csi500_csi1000_union",
+    "common_sample": "identical_to_previous_fixed_25_percent_evaluation",
+    "labels": "next_open_to_open_t_plus_h_plus_1",
+    "horizons": [
+      5,
+      20
+    ],
+    "primary_horizon": 5,
+    "regressions": {
+      "E_A": [
+        "ordinary20"
+      ],
+      "E_A_R5": [
+        "ordinary20",
+        "reversal5"
+      ],
+      "E_A_VOL": [
+        "ordinary20",
+        "vol20"
+      ],
+      "E_FULL": [
+        "ordinary20",
+        "reversal5",
+        "vol20"
+      ]
+    },
+    "vol20": "sample_std_of_20_simple_daily_returns_ddof1",
+    "reversal5": "negative_5_session_cumulative_return",
+    "price_time": {
+      "half_windows": [
+        "oldest_10",
+        "latest_10"
+      ],
+      "additive_decomposition": "global_highest_and_lowest_5_return_contributions_by_half_divided_by_fixed_5",
+      "empty_contribution": "zero_is_no_selected_day_contribution_not_missing_return_fill",
+      "balanced_comparison": "highest_5_and_lowest_5_closes_within_each_10_session_half",
+      "balanced_limit": "changes_price_ranking_scope_to_10_sessions_and_does_not_fully_control_recency_within_half"
+    },
+    "combinations": {
+      "C_AB": "0.5*zscore_cs(ordinary20)+0.5*zscore_cs(high_price_reversal)",
+      "C_AV": "0.5*zscore_cs(ordinary20)+0.5*zscore_cs(-vol20)",
+      "C_AR5": "0.5*zscore_cs(ordinary20)+0.5*zscore_cs(reversal5)"
+    },
+    "weights_search": false,
+    "normalization": "formation_common_sample_before_future_labels_ddof0",
+    "groups": "five_equal_count_groups_formed_before_future_label_filter",
+    "group_returns": "overlapping_gross_forward_label_statistics_not_executable_net_portfolio",
+    "inference": {
+      "bootstrap_samples": 1000,
+      "block_days": 41,
+      "seed": 7,
+      "multiple_comparison_adjustment": false
+    },
+    "next_step_limits": [
+      "no_new_data_or_parameter_selection_on_2026",
+      "no_causal_claim_from_residuals_or_state_comparisons",
+      "actual_net_portfolio_and_suspension_delisting_execution_still_require_validation"
+    ]
+  },
+  "protocol_sha256": "c912c8cc617a86c3d195420d49c2301b949a976a348043e22604440f824a6ce9",
+  "data_directory": "/workspace/quantlab/data/clean",
+  "input_sha256": {
+    "/workspace/quantlab/data/clean/volume.parquet": "7b6dc6f344065193d53ffeb0c4b404b6d50a194ab065e7cdb18f71308a588d16",
+    "/workspace/quantlab/data/clean/low_raw.parquet": "b62ea440de8cda42e5f1b7fb06c396d77372a7cb8f4e0d0210eb41b83dddcf6a",
+    "/workspace/quantlab/data/clean/open_raw.parquet": "81f4447b5f92158cc780f1a69ae07a517d7870522b9ab985a6398fb6ea451ff0",
+    "/workspace/quantlab/data/clean/adj_factor.parquet": "f3096126a70d017ebb87a7a40aec3dee8249b74563804dd1047e2533aec9b4fd",
+    "/workspace/quantlab/data/clean/high_raw.parquet": "8602f22154e8ec642a93b7e8e392432a5389a7b28c6e0891b7234e2d755435cd",
+    "/workspace/quantlab/data/clean/amount.parquet": "ddc9d8fff2df4028f25753b24f91af65fa84a02ea0a1c08fc48f28ba3da1c8a6",
+    "/workspace/quantlab/data/clean/close_raw.parquet": "83a139010052c8bd93b35ec2121ee316ef5dd9f81e7cb85485253afbb3ba5d50",
+    "/workspace/quantlab/data/clean/suspended.parquet": "c590f9d668c1e2d077c4a9f53b492d11129c62f532ae12988a2e4fa6a343f6ab",
+    "/workspace/quantlab/data/clean/benchmark.csv": "346ea18efb296ced9ccef2eefce210859bc85cfc5871a2fc13dedf1502d1734c",
+    "/workspace/quantlab/data/reference/universe_intervals.csv": "c5d90dd7b50e63d6483285c3d25387f6768f9242db2843cd1bbdfab63060c083",
+    "/workspace/quantlab/data/reference/trade_days.csv": "55ff76135a5b4cb73e52825ef003e65a63fd1631cb822ca7970705978daf9484"
+  },
+  "reference_manifest_sha256": "7419b843126bdc75f28b347089fa2f879bde68f2acde0e5ee6e997ab506442cc",
+  "formation_start": "2022-02-08",
+  "formation_end": "2025-12-02",
+  "n_dates": 928,
+  "baseline_and_sample_match_previous": true,
+  "unseen_confirmation": false,
+  "verified_net_portfolio": false,
+  "pool_note": "动态股票池：沪深300、中证500、中证1000（PIT 逐日成分），池内 2431 只有本地行情；池中另有 381 只缺行情，已排除",
+  "max_independent_error": 6.800116025829084e-16,
+  "max_residual_predictor_correlation": 5.751762462541931e-15,
+  "code_sha256": {
+    "/workspace/quantlab/scripts/research_high_price_mechanisms.py": "98c8ec12234646e0cfba51d4acbbea1f6e67cc7b94a3abd4f802d054802e9e41",
+    "/workspace/quantlab/quantlab/research/high_price_mechanisms.py": "36d3303f1aef09fa93afa4fa74db154c3b590fce2d543dff6ba5db71dc0fb585",
+    "/workspace/quantlab/quantlab/research/cross_section_residual.py": "434398a82d9254be59f54c4ab00d0b1b8dede940493f36cd7f8c103035463bd1"
+  },
+  "outputs": {
+    "independent_audit.csv": "b2cf468bf0f8206485cd472c33fca05cbb89d41569f0c65c01014718b1fcda62",
+    "age_daily.csv": "3aa6c9600f123a143ed723a75f047b8f214d5d2e1924c5b379c9365620548ff4",
+    "summary.csv": "2c8224920dab5d92c8bb230702548e7a09d9f9a4c30a350cafd95dd7595aed78",
+    "fits.csv": "dbe6a8fbf1664d69321bb8126a67cfc42a5f65574a83a8de53b2dc7a61feaee3",
+    "daily.csv": "eaf60b460a987ccdc094de5bfc89fd433422bb2515c9a4239ad9c1b2730327e4",
+    "quarters.csv": "463dd9144acff5893e0309137a09794630b573e1109968d08d22c0bad92b6e48",
+    "coverage.csv": "410cac7ef089d316d10ba920e869c9eec9bd94bced31c7c8a7931c5a25f2992c",
+    "group_summary.csv": "6c4b7d68eb6054e8cba6adf0f6b5df14e75e9b7df852896506d84821f25f77cb",
+    "contrasts.csv": "6b5a40cfc0aa24a2e71c748b3cff06e743b9b326a7738c3ce9d0a2e14ffc0695",
+    "annual.csv": "225a43163f591c1f6f7113832fecf4c41345cc51b3221aa77f6dd0903422372d",
+    "fit_summary.csv": "cdefc68a44a3e98ef14e6d8823049eccac4bd970a9a3aa190652b237ce60a0a4",
+    "groups.csv": "47929a247908c24ac4c5d284968a0f8a56253f04cd1e2398a4af858c97a89e31"
+  }
+}

@@ -91,7 +91,8 @@ def index_member_mask(indices: list[str],
     mask = pd.DataFrame(False, index=days, columns=symbols)
     # 只对落在目标日历内的区间片段打标；逐区间切片，4033 段规模可接受
     for sym, grp in sub.groupby("symbol", sort=False):
-        col = mask[sym].to_numpy()
+        # pandas 3 Copy-on-Write返回只读视图；区间并集需要独立可写的数组。
+        col = mask[sym].to_numpy(copy=True)
         pos = days
         for lo, hi in zip(grp["start"].to_numpy(), grp["end"].to_numpy()):
             lo, hi = pd.Timestamp(lo), pd.Timestamp(hi)

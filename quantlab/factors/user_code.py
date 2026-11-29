@@ -5,8 +5,13 @@
         c = fields["close"]          # 宽表 DataFrame：index=交易日, columns=资产代码
         return c / c.shift(20) - 1   # 返回宽表（或可广播为宽表的 Series）
 
-    fields 提供的键：open / high / low / close / volume / amount / turnover
-    全部为【调整价口径】的宽表（adjust 见 configs/data.yaml）。
+    fields 基本键：open / high / low / close / volume / amount 等。
+    价格字段为指定复权口径；量类字段不随复权变化。
+    本地有daily_basic.parquet时还提供turnover_rate（常规流通股换手率，比例）、
+    turnover（其别名）及数据中实际存在的turnover_rate_f（自由流通口径，不混用）。
+    经storage注册/重算且本地有financial_reports.parquet时，还提供公告时间对齐的
+    np_yoy / deducted_np_yoy / revenue_yoy、对应*_accel及profit_improvement_assets。
+    财报面板是比例值，缺失保持NaN，见docs/PERFORMANCE_GROWTH_FACTORS.md。
 
 安全说明（如实声明，不夸大）：
   - 本模块把模块白名单【真正接进】受限 __builtins__：`__import__` 指向 safe_import，

@@ -1,0 +1,70 @@
+{
+  "source_manifest_sha256": "8d3851aca2cb21624366c3db79e3db8f16e8e28feb1b853b411c41485c14c475",
+  "reference_manifest_sha256": "8c7121399c9703b3793ad97365a3706599a60100336ce957f28adc28a9b3b13b",
+  "input_sha256": {
+    "/workspace/quantlab/data/clean/open_raw.parquet": "81f4447b5f92158cc780f1a69ae07a517d7870522b9ab985a6398fb6ea451ff0",
+    "/workspace/quantlab/data/clean/high_raw.parquet": "8602f22154e8ec642a93b7e8e392432a5389a7b28c6e0891b7234e2d755435cd",
+    "/workspace/quantlab/data/clean/low_raw.parquet": "b62ea440de8cda42e5f1b7fb06c396d77372a7cb8f4e0d0210eb41b83dddcf6a",
+    "/workspace/quantlab/data/clean/close_raw.parquet": "83a139010052c8bd93b35ec2121ee316ef5dd9f81e7cb85485253afbb3ba5d50",
+    "/workspace/quantlab/data/clean/adj_factor.parquet": "f3096126a70d017ebb87a7a40aec3dee8249b74563804dd1047e2533aec9b4fd",
+    "/workspace/quantlab/data/clean/volume.parquet": "7b6dc6f344065193d53ffeb0c4b404b6d50a194ab065e7cdb18f71308a588d16",
+    "/workspace/quantlab/data/clean/amount.parquet": "ddc9d8fff2df4028f25753b24f91af65fa84a02ea0a1c08fc48f28ba3da1c8a6",
+    "/workspace/quantlab/data/clean/suspended.parquet": "c590f9d668c1e2d077c4a9f53b492d11129c62f532ae12988a2e4fa6a343f6ab",
+    "/workspace/quantlab/data/clean/benchmark.csv": "346ea18efb296ced9ccef2eefce210859bc85cfc5871a2fc13dedf1502d1734c",
+    "/workspace/quantlab/data/clean/quality_report.json": "c5d01e980a1b68d2bcac2ab64e608193dbcb5e8d9d426b608899534b412cbe98",
+    "/workspace/quantlab/data/reference/universe_intervals.csv": "c5d90dd7b50e63d6483285c3d25387f6768f9242db2843cd1bbdfab63060c083",
+    "/workspace/quantlab/data/reference/trade_days.csv": "55ff76135a5b4cb73e52825ef003e65a63fd1631cb822ca7970705978daf9484"
+  },
+  "pool": {
+    "kind": "index",
+    "indices": [
+      "csi300",
+      "csi500",
+      "csi1000"
+    ]
+  },
+  "pool_note": "动态股票池：沪深300、中证500、中证1000（PIT 逐日成分），池内 2431 只有本地行情；池中另有 381 只缺行情，已排除",
+  "protocol": {
+    "regression": "daily cross-sectional OLS with intercept",
+    "fit_uses_future_labels": false,
+    "sign_search": false,
+    "min_samples": 200,
+    "min_label_coverage": 0.8,
+    "horizons": [
+      5,
+      20
+    ],
+    "bootstrap": {
+      "samples": 1000,
+      "block_days": 41,
+      "seed": 7
+    },
+    "supplementary_control": "std20(simple daily returns, ddof=1)"
+  },
+  "code_sha256": {
+    "/workspace/quantlab/scripts/research_high_price_residual.py": "46f7dc4b874f92478e0de04c47310efc446e3acd0d3f62ed75902d05dc37e1dd",
+    "/workspace/quantlab/quantlab/research/cross_section_residual.py": "434398a82d9254be59f54c4ab00d0b1b8dede940493f36cd7f8c103035463bd1"
+  },
+  "outputs": {
+    "independent_audit.csv": "9f52a9529a906bc3528663e0728a2935ee2b4e052fbecd20ed2e161c9c159ac0",
+    "formation_coverage.csv": "5dcb83b52432413a00f47f85c645a8dbcc6c116d03742e546015292b70ee0a03",
+    "factor_correlations.csv": "71536e216c9408e1cf7e966175a0a90e5ecf0825282bb5033fefd894e5242fd4",
+    "02_residual_groups.svg": "deee454abe77332206baa8e53a4419b14d13e5467eba05f78eb2ee103c2d4d92",
+    "residual_R.parquet": "25379027cb28ceeea857396f156b28b6154af29c42ce90d8a2901f71ccaccb75",
+    "summary.csv": "b6746202b0b58b48e459a7460376ded67bbab9f8c25fc622948b2c359db07d13",
+    "fits.csv": "aab09ff99a6c2f768e0955c2379ab371e5f982ee238d9af3b4d851e1304f7606",
+    "daily.csv": "9b8cdac6e6257f7d64d0581e97ab3767da1195761f24ef3de814cad8169eaabb",
+    "03_residual_annual.png": "3a438b85aa3cc246273d3870a0cbdf82b43c388edf1bec4a1033fac38f06b746",
+    "coverage.csv": "e8d57328f30325ad94125918728fd88e413c1aa8c0cfa54567f9007c7cdd5430",
+    "group_summary.csv": "9d05d819870c78c72733b8054975c7423559facbd0dba783a3aafd0b9846f98e",
+    "02_residual_groups.png": "7add9170bbfd05cb9e861251e8c6480bf535dd42283d4e40dde94caccd35c0ed",
+    "residual_R_vol.parquet": "081c0e9997b1094513bc4b9fbebf253150cdf7c52f0f28d87434eee768863c5e",
+    "01_residual_predictiveness.png": "8770357b14ebbf5218b00761ed7a332ceac55f15e7f36b2421a290becb36ec8d",
+    "contrasts.csv": "6060656e28ef30fb331dfc41faf5ee56e0c885fb988ecdd15529d580324154f8",
+    "annual.csv": "7ca497f42bdb3c087278d8970a521fb11f30cdf3f9a592b5aba7490cc17545cb",
+    "03_residual_annual.svg": "3baa845ce99e07eb33bb8abc03806d2a36440589139636715321cc8295fe0074",
+    "report.md": "a609a70f08d432fa4dbd9e1242a2d0c8e7a2896db2c1e7a716433bd4e5190101",
+    "01_residual_predictiveness.svg": "8f5a7111ae3248dabede47521f34b4cc720ff895119500bce7fa750a9fff7804",
+    "groups.csv": "23d2f5a7afd0c9ef990d4c15ecc46d4ea207bc23dc9a04cad1b273eeac6aeea8"
+  }
+}

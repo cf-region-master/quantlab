@@ -1,0 +1,48 @@
+recorded_date: '2026-11-28'
+status: frozen_before_2026_factor_outcomes
+authorization: 用户要求今年数据样本外检验及2022至2025分割比例敏感性
+original_factor_definition:
+  window: 20
+  fraction: 0.25
+  min_valid: 20
+  sign: negative_high_price_daily_return_mean
+  adjust: hfq
+confirmation:
+  formation_start: '2026-01-01'
+  formation_end: '2026-09-30'
+  reason_end: 已验收PIT成分及交易日历截止2026年9月30日，不将空退出日期外推成确定的未来成分
+  quote_start: '2025-11-01'
+  quote_request_end: '2026-11-27'
+  primary_horizon: 5
+  secondary_horizon: 20
+  label: next_open_to_open_t_plus_h_plus_1
+  candidate_selection_on_confirmation: false
+  combination: 0.5 * zscore_cs(ordinary_reversal) + 0.5 * zscore_cs(high_price_reversal)
+  residual_diagnostic: high_price_reversal_on_ordinary_reversal_with_and_without_vol20
+historical_sensitivity:
+  formation_period: ['2022-01-01', '2025-12-31']
+  ratios: [0.10, 0.20, 0.25, 0.30, 0.40, 0.50, 0.75, 1.00]
+  selected_days: [2, 4, 5, 6, 8, 10, 15, 20]
+  fixed_current_factor_fraction: 0.25
+  affects_confirmation_main_definition: false
+  unseen_evidence: false
+common_sample:
+  pool: PIT_csi300_csi500_csi1000_union
+  min_samples: 200
+  min_label_coverage: 0.8
+  fit_and_groups_before_future_label_filter: true
+inference: {bootstrap_samples: 1000, block_days: 41, seed: 7}
+turnover_user_supplied:
+  rebalance_sessions: 5
+  convention: 单边换手率，精确分母及买卖平衡口径待补充
+  ordinary: 0.425
+  improved: 0.597
+  period: ['2022', '2025']
+  stock_pool: 用户的全市场口径，不等同本项目三指数PIT并集
+  portfolio: 因子分层得分最高组
+  quantile_count: unknown
+  holdings_count: 随分层组成员变化，未提供精确组数及逐期人数
+  source: 用户本轮消息
+  independently_recomputed: false
+  cost_interpretation: 买卖规模近似相等时每次费用约为2乘单边费率乘单边换手率，非实际净收益曲线
+holdout_note: 本次实际查看的2026区间被P3使用，不再作为P5未见最终保留区间

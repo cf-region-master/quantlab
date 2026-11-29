@@ -1,0 +1,10 @@
+{
+  "main_manifest_sha256": "660acf9cb913ab3d9e6f26e8cfd5fd6ec993ad0a54c5b7ef42d387ea99504bef",
+  "code_sha256": "ba5773b02d592be045cbc4c5da70023cf1ac749af8b4bbfeca4a5b4fb917347c",
+  "extra_outputs": {
+    "pool_coverage_audit.csv": "a7ec922056a5e514885a4d05a3d08031024e6fb63a4c1a4ac0413927bccb36ba",
+    "pool_audit.json": "ecd92c9e9f41733031fd2880326f2fa07d3cb576f3d177b71eaa2824a151fa1f",
+    "user_turnover_source.csv": "63ac5bb074c05c7be338484527a2f9a652d650de2affb204edfab3516f2196cd"
+  },
+  "project_report_sha256": "d456ae1236d0b63bf84297af1e81bdea865650ffc87a66dc872cdbe95b2af214"
+}

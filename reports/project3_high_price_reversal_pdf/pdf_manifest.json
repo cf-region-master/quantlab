@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-28",
+  "pages": 10,
+  "type": "research_pdf_not_verified_net_portfolio",
+  "script_sha256": "f94b581509dc755d0dad78cb4ab7177b2edfa4619c9ba6893af23a9edeaca239",
+  "upstream_project_manifest_sha256": "e5f5fec160fc948014eb61787762537f0e39bf55b7cc30d4981fa718b21ffa7e",
+  "user_screenshot_provenance": "用户本轮聊天第一张B、第二张A；人工读取表格，没有原始NAV或成交明细",
+  "upstream_inputs": {
+    "confirmation_summary.csv": "e071ba7e1af960504a93c79f097813ff9620e6eb5b040a0e36db3d7033dd0acf",
+    "confirmation_contrasts.csv": "221dda29aefd5a3ff3002b540dd283a1e7a63ed8e27da1fa1926cdebe7b4213b",
+    "price_split_annual.csv": "edfd4608f3b9c2837aed57219a283d5a9414da05bb8b1f40d0a08d00fd1da820",
+    "residual_summary.csv": "b6746202b0b58b48e459a7460376ded67bbab9f8c25fc622948b2c359db07d13",
+    "fraction_sensitivity.csv": "ee44aa16858716006faa206ce579a858b8b4c19c569d5babacce14eeb8eaf949",
+    "user_turnover_cost_estimates.csv": "2e69501199f9c1de7e834c962393dcae4bfb115629cfa010c986376995020f8d"
+  },
+  "outputs": {
+    "user_screenshot_groups.csv": "f5399db0eca9785a1bf6efcf175db7ee8af5bd38867ec6b51f520f2689c442b1",
+    "high_price_reversal_report.html": "dd459154ee3250600f879dcc3956cb1b5f2e4e4645d0548418b895e9a80e6e8e",
+    "confirmation_rank_ic.png": "e78705ba6dbeb453a63bcc5b901105da5fd7a7f541e54a49e885288a2de94302",
+    "02_user_top_risk.png": "4197871dd6a8456fd522036ce6be83f6fc7f335593fadd46c642e9c564689073",
+    "01_user_group_annual.png": "dcd55d1b9e5de1e06f2c9b41047d719ba99d1b5b88e6a6389d24f6b14c505391",
+    "fraction_sensitivity.png": "e7b898beac3f6aa3920550eca29ce9ae735794534252fc236e570da2ef3226eb",
+    "high_price_reversal_report.pdf": "d11fb30309595cbf6c9a7eade1d1e16cb452e4d1cbd9a3af105e772e6ea926d2",
+    "user_screenshot_diagnostics.csv": "def24f88e40293b0d2067dda0e1c56733d61b5c58c49682dd38bfed017eed1ff",
+    "04_cost_sensitivity.png": "791596982452d93501203076da838c2e290ecdd8448605f8f42260ea2d262263",
+    "03_residual_comparison.png": "48ac6c6ef3786db6946e3a89f99ee4d0903d29d9637259a3ab0dc0be01779b02"
+  }
+}
